@@ -16,6 +16,9 @@ PATCHES = {
         # 3. 怪物強度/數量：Game.setDifficulty()
         ("this.difficulty = Sn(e, !this.coop)",
          "this.difficulty = (globalThis.__MOD_DIFF__ ?? (d => d))(Sn(e, !this.coop))"),
+        # 4. 子路徑部署（例如 GitHub Pages /survivors-ro-mod/）：首頁背景圖改相對路徑
+        ('const IK = "/splash/geffen.jpg", RK = "/splash/geffen-mask.svg"',
+         'const IK = "splash/geffen.jpg", RK = "splash/geffen-mask.svg"'),
     ],
     "index.html": [
         ('<script src="./__local/balance.js"></script>',

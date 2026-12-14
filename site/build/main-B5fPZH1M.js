@@ -12082,7 +12082,7 @@ function Iv(a) { const e = _v.map(s => _K(s.options)), t = () => { const s = Kf(
 function Kf(a, e = !1) { const t = _v.map((s, n) => { var o; return ((o = a.querySelector(`select[name="q${n}"]`)) == null ? void 0 : o.value) || void 0; }); return e || t.every(Boolean) ? t : null; }
 function Rv(a) { for (const e of a.querySelectorAll("select"))
     e.selectedIndex = 0; }
-const IK = "/splash/geffen.jpg", RK = "/splash/geffen-mask.svg", z0 = 1584, H0 = 672, Y$ = [1048, 60], BK = 560, DK = "(max-width: 820px), (max-height: 560px) and (max-width: 1100px)", NK = matchMedia(DK), u3 = 32, O1 = { ms: u3 }, OK = 4, J$ = .3, FK = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}", zK = `precision mediump float;
+const IK = "splash/geffen.jpg", RK = "splash/geffen-mask.svg", z0 = 1584, H0 = 672, Y$ = [1048, 60], BK = 560, DK = "(max-width: 820px), (max-height: 560px) and (max-width: 1100px)", NK = matchMedia(DK), u3 = 32, O1 = { ms: u3 }, OK = 4, J$ = .3, FK = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}", zK = `precision mediump float;
 uniform sampler2D uImg, uMask;
 uniform vec2 uRes, uPos, uImgSize, uCenter;
 uniform float uRadius, uTime, uSec;

@@ -4,7 +4,7 @@
 
 基準版本：`v2026.12.11 · b3d0bfe7d`（`build/main-B5fPZH1M.js`、`build/soul_linker-JI7_ZzFw.js`）
 
-## 程式碼修補（共 4 處）
+## 程式碼修補（共 5 處）
 
 | # | 檔案 | 位置 | 原始碼 | 修改後 |
 |---|------|------|--------|--------|
@@ -12,6 +12,7 @@
 | 2 | `build/main-B5fPZH1M.js` | `Player.recomputeStats()`，在各種上限截斷之後、`Z0(t)` 之前 | `Z0(t), t.maxHp = Math.max(30, …)` | `globalThis.__MOD_STATS__?.(t), Z0(t), …` |
 | 3 | `build/main-B5fPZH1M.js` | `Game.setDifficulty(e)` | `this.difficulty = Sn(e, !this.coop)` | `this.difficulty = (globalThis.__MOD_DIFF__ ?? (d => d))(Sn(e, !this.coop))` |
 | 4 | `index.html` | `<head>` | — | 在 `__local/balance.js` 之前載入 `./mod-config.js` |
+| 5 | `build/main-B5fPZH1M.js` | 首頁背景常數 `IK` / `RK` | `"/splash/geffen.jpg"`、`"/splash/geffen-mask.svg"` | `"splash/geffen.jpg"`、`"splash/geffen-mask.svg"`（相對路徑，可放在子路徑下） |
 
 ### 1. 離線模式
 `Mt()` 為 true 時，遊戲跳過「需要帳號」流程、所有雲端存檔/排行/結算 API（`Ys`、`Z4`、`iB`… 開頭都有 `if (!se || Mt()) return`），角色存在瀏覽器 localStorage（`ro-survivors.dev.*`）。這是遊戲本身的本機測試模式，副作用是建立角色時會直接給 Lv 60 測試角色、角色畫面多出 `dev:` 轉職按鈕。
@@ -42,6 +43,10 @@
 | `enemyDmgMult` | `difficulty.damage` | 1 |
 | `enemyCountMult` | `difficulty.count` | 1 |
 | `enemySpeedMult` | `difficulty.speed` | 1 |
+
+### 5. 子路徑
+掃過 `index.html`、`build/*.js`、`build/*.css`，同源的絕對路徑只有這兩個首頁背景圖；`api/`、`ws`、`ws-run`、`lobbies` 本來就是相對 `document.baseURI`。唯一剩下的 `/api/admin/endless-run/…` 是管理員示範功能，沒改（子路徑下一樣會失敗，不影響遊戲）。
+已在 `http://127.0.0.1:8090/site/` 子路徑實測：建角、進大廳、開一場都正常，沒有站外 404。
 
 ## 補抓的檔案
 鏡像缺少、遊戲執行時 404 的公開檔：`assets/items/2404.png`，以及 `assets/runitems/` 的 `b_area b_cd b_reach b_regen b_wisdom e_surprise p_area p_armor p_cast p_discovery p_greed p_hp p_pickup`。

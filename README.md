@@ -38,6 +38,11 @@ window.__MOD__ = {
 - `tools/patch.py` — 從 `original/` 重新套用修補
 - `tools/serve.py` — 本機離線伺服器
 
+## GitHub Pages（準備中，尚未啟用）
+
+已備好 `.github/workflows/pages.yml`（push main 或手動觸發，把 `site/` 部署到 Pages）和 `site/.nojekyll`，路徑也已改成相對，可放在 `https://jacky26822865.github.io/survivors-ro-mod/`。
+目前**沒有**啟用 Pages、repo 仍是私人：遊戲只允許在 `__RO_ALLOWED_HOSTS__` 內的網域執行，要等正式站 `__local/balance.js` 的白名單加入 `jacky26822865.github.io` 之後再開。在那之前 workflow 執行會因 Pages 未啟用而失敗，屬正常。
+
 ## 注意
 
 - 離線模式用的是遊戲內建的本機測試模式：新角色直接是 Lv 60 測試角色，存檔在瀏覽器 localStorage，與正式帳號無關。
