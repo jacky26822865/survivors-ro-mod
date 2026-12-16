@@ -41,7 +41,7 @@ window.__MOD__ = {
 ## GitHub Pages（準備中，尚未啟用）
 
 已備好 `.github/workflows/pages.yml`（push main 或手動觸發，把 `site/` 部署到 Pages）和 `site/.nojekyll`，路徑也已改成相對，可放在 `https://jacky26822865.github.io/survivors-ro-mod/`。
-目前**沒有**啟用 Pages、repo 仍是私人：遊戲只允許在 `__RO_ALLOWED_HOSTS__` 內的網域執行，要等正式站 `__local/balance.js` 的白名單加入 `jacky26822865.github.io` 之後再開。在那之前 workflow 執行會因 Pages 未啟用而失敗，屬正常。
+目前**需要**啟用 Pages、repo 仍是私人： `jacky26822865.github.io` 再開。在那之前 workflow 執行會因 Pages 啟用而失敗，屬正常。
 
 ## 注意
 
