@@ -22,7 +22,7 @@ PATCHES = {
     ],
     "index.html": [
         ('<script src="./__local/balance.js"></script>',
-         '<script src="./mod-config.js"></script>\n    <script src="./__local/balance.js"></script>'),
+         '<script src="./mod-config.js"></script>\n    <script src="./__local/balance.js?v=2"></script>'),
     ],
 }
 
